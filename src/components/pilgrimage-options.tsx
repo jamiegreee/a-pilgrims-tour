@@ -1,16 +1,21 @@
 import Link from 'next/link';
 import { pilgrimageOptions, pilgrimageEnquiryHref } from '@/lib/pilgrimage-options';
+import { priceFor } from '@/lib/pricing';
 
 export function PilgrimageOptions({
   routeName,
+  routeSlug,
   dark = false,
 }: {
   routeName?: string;
+  routeSlug?: string;
   dark?: boolean;
 }) {
   return (
     <div className="grid gap-6 lg:grid-cols-3">
-      {pilgrimageOptions.map((option, index) => (
+      {pilgrimageOptions.map((option, index) => {
+        const price = priceFor(option.id, routeSlug);
+        return (
         <article
           key={option.id}
           className={`flex flex-col rounded-lg border p-6 sm:p-8 ${
@@ -24,6 +29,15 @@ export function PilgrimageOptions({
           <p className={`mt-2 text-sm font-medium ${dark ? 'text-parchment/80' : 'text-forest'}`}>
             {option.tagline}
           </p>
+          {price && (
+            <div className="mt-5">
+              <p>
+                <span className="font-display text-3xl">{price.amount}</span>{' '}
+                <span className={`text-sm ${dark ? 'text-parchment/80' : 'text-stone'}`}>{price.unit}</span>
+              </p>
+              {price.note && <p className={`mt-1 text-sm leading-relaxed ${dark ? 'text-parchment/75' : 'text-stone'}`}>{price.note}</p>}
+            </div>
+          )}
           <p className={`mt-5 leading-relaxed ${dark ? 'text-parchment/80' : 'text-stone'}`}>
             {option.description}
           </p>
@@ -48,7 +62,8 @@ export function PilgrimageOptions({
             Enquire about this option <span aria-hidden="true">&rarr;</span>
           </Link>
         </article>
-      ))}
+        );
+      })}
     </div>
   );
 }

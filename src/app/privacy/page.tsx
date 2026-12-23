@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl space-y-10">
         <header>
           <h1 className="font-display text-4xl text-slate-deep sm:text-5xl">Privacy and cookies</h1>
-          <p className="mt-5 text-lg leading-relaxed text-stone">This page explains what A Pilgrim&apos;s Tour does with your personal information. We are responsible for it, and you can contact us about it at {email}.</p>
+          <p className="mt-5 text-lg leading-relaxed text-stone">This page explains what A Pilgrim&apos;s Tour does with your personal information. A Pilgrim&apos;s Tour is run by Jamie Green, who is responsible for that information. You can contact us about it at {email}.</p>
           <p className="mt-3 text-sm text-stone">Last updated December 2026</p>
         </header>
         <section>

@@ -307,6 +307,10 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
             <p role="alert" className="text-red-600 text-sm">{error}</p>
           )}
 
+          <p className="text-sm leading-relaxed text-stone">
+            We use these details to reply to you. Read our <a href="/privacy" className="text-forest underline underline-offset-4">privacy notice</a>.
+          </p>
+
           <button
             type="submit"
             disabled={submitting}

@@ -4,6 +4,7 @@ import { routes, ukRouteSlugs } from '@/lib/routes';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/routes' },
   title: "UK Pilgrimage Routes — A Pilgrim's Tour",
   description:
     'Explore pilgrimage routes in Britain. Choose an Independent Pilgrimage route pack, Walk Light with accommodation and bags arranged, or a Guided Pilgrimage.',

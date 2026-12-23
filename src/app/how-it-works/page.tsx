@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { PilgrimageOptions } from '@/components/pilgrimage-options';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/how-it-works' },
   title: "How It Works — A Pilgrim's Tour",
   description:
     'Compare Independent Pilgrimage, Walk Light and Guided Pilgrimage. Find out who books your accommodation, carries your bags and accompanies your walk.',

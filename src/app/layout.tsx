@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { EB_Garamond, Inter } from "next/font/google";
-import Script from "next/script";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { AnalyticsConsent } from "@/components/analytics-consent";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const ebGaramond = EB_Garamond({
@@ -18,6 +19,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
   title: "A Pilgrim's Tour — Pilgrimages in Britain",
   description:
     "UK pilgrimages your way: an independent route pack, Walk Light with accommodation and baggage transfers, or a Guided Pilgrimage with spiritual reflection.",
@@ -34,21 +38,10 @@ export default function RootLayout({
       className={`${ebGaramond.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-parchment font-body text-stone">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-5ZMPEPPC4Y"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-5ZMPEPPC4Y');
-          `}
-        </Script>
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
+        <AnalyticsConsent />
       </body>
     </html>
   );

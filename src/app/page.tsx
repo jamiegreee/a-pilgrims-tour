@@ -5,6 +5,7 @@ import { PilgrimageOptions } from '@/components/pilgrimage-options';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/' },
   title: "A Pilgrim's Tour — Pilgrimages in Britain",
   description:
     'Explore Britain on an Independent Pilgrimage, Walk Light with accommodation and baggage transfers, or join a Guided Pilgrimage with a spiritual guide.',

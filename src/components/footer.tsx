@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { CookieChoices } from "@/components/analytics-consent";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 const footerLinks = [
   { href: "/routes", label: "Routes" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/about", label: "About" },
   { href: "/enquire", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
 export function Footer() {
@@ -30,10 +33,14 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
+          <CookieChoices className="cursor-pointer text-sm transition-colors hover:text-parchment" />
         </nav>
 
-        {/* Copyright */}
-        <p className="text-sm">&copy; 2026 A Pilgrim&rsquo;s Tour</p>
+        {/* Contact and copyright */}
+        <div className="text-center text-sm md:text-right">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-parchment">{CONTACT_EMAIL}</a>
+          <p className="mt-1">&copy; 2026 A Pilgrim&rsquo;s Tour</p>
+        </div>
       </div>
     </footer>
   );

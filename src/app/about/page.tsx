@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: "About — A Pilgrim's Tour",
   description:
     'Discover our approach to pilgrimage in Britain: thoughtful walking journeys, clear arrangements and time for spiritual reflection.',
@@ -86,7 +88,8 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl sm:text-4xl text-slate-deep">Start a conversation.</h2>
           <p className="mt-4 text-stone text-lg leading-relaxed">
             Whether you have a route in mind or are just beginning to explore,
-            tell us what you hope to find in your journey.
+            tell us what you hope to find in your journey. You can also email us at{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-forest underline underline-offset-4">{CONTACT_EMAIL}</a>.
           </p>
           <Link href="/enquire" className="mt-8 inline-block bg-forest text-white px-8 py-3.5 rounded-md text-base font-medium hover:bg-forest/90 transition-colors">Get in Touch</Link>
         </div>

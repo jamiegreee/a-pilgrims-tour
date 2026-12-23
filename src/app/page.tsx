@@ -72,6 +72,7 @@ export default function LandingPage() {
                   <div className="p-6">
                     <p className="text-xs font-medium uppercase tracking-wider text-forest">{route.country}</p>
                     <h3 className="mt-2 font-display text-2xl text-slate-deep">{route.name}</h3>
+                    <p className="mt-3 text-sm font-medium text-slate-deep">{route.distance} · {route.duration} · {route.difficulty}</p>
                     <p className="mt-3 text-sm leading-relaxed text-stone">{route.shortDescription}</p>
                     <span className="mt-5 inline-block text-sm font-medium text-forest group-hover:underline">Explore the route <span aria-hidden="true">&rarr;</span></span>
                   </div>

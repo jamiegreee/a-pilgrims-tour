@@ -73,7 +73,7 @@ const faqs = [
   {
     question: 'How much does it cost, and when can I go?',
     answer:
-      'Prices and availability depend on your route, dates and chosen option. For Walk Light and Guided Pilgrimage, room arrangements and group size also affect the price. Send an enquiry and we will confirm the proposed itinerary, inclusions, availability and price before you book.',
+      'Each route page shows a price for the route pack and starting prices for Walk Light and Guided Pilgrimage, based on two people sharing a room. Your dates, rooms and group size can change the price. Send an enquiry and we will confirm the itinerary, inclusions, availability and price before you book.',
   },
 ];
 

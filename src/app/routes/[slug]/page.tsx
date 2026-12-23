@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { routes, routeSlugs, ukRouteSlugs } from '@/lib/routes';
 import { pilgrimageOptions } from '@/lib/pilgrimage-options';
 import { PilgrimageOptions } from '@/components/pilgrimage-options';
+import { RouteStages } from '@/components/route-stages';
 import type { Metadata } from 'next';
 
 export async function generateStaticParams() {
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const route = routes[slug];
   if (!route) return {};
-  return { title: `${route.name} — A Pilgrim's Tour`, description: route.shortDescription };
+  return { title: `${route.name} — A Pilgrim's Tour`, description: route.shortDescription, alternates: { canonical: `/routes/${slug}` } };
 }
 
 export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -58,6 +59,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
                 ['Location', route.country],
                 ['Starting point', route.startPoint],
                 ...(route.endPoint ? [['Destination', route.endPoint]] : []),
+                ['Distance', route.distance],
+                ['Time to allow', route.duration],
+                ['Difficulty', route.difficulty],
+                ['Best months', route.bestMonths],
               ].map(([label, value]) => (
                 <div key={label} className="border-b border-slate-deep/10 pb-4">
                   <dt className="text-stone">{label}</dt>
@@ -79,10 +84,12 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
       {isUKRoute ? (
         <>
-          <section className="bg-parchment px-6 py-14">
+          <section id="stages" className="bg-parchment px-6 py-16 sm:py-20">
             <div className="mx-auto max-w-5xl">
-              <h2 className="font-display text-3xl text-slate-deep">Plan the stages around your journey</h2>
-              <p className="mt-4 max-w-3xl leading-relaxed text-stone">Ask us about the stages and walking demands for this route. For Walk Light and Guided Pilgrimage, we will confirm your daily itinerary, overnight stops, baggage arrangements and availability in your proposal. Your Independent Pilgrimage route pack provides the itinerary for you to arrange your own stays.</p>
+              <h2 className="font-display text-3xl text-slate-deep sm:text-4xl">The walk, stage by stage</h2>
+              <p className="mt-4 max-w-3xl leading-relaxed text-stone">Distances are approximate, and stages can be split or joined to suit you. For Walk Light and Guided Pilgrimage, your proposal confirms the daily itinerary and overnight stops.</p>
+              <RouteStages stages={route.stages} />
+              <Link href={`/routes/${slug}/guide`} className="mt-10 inline-block font-medium text-forest underline underline-offset-4">Read the planning guide for {route.name} <span aria-hidden="true">&rarr;</span></Link>
             </div>
           </section>
           <section id="ways-to-walk" className="bg-slate-deep px-6 py-20 sm:py-24">
@@ -90,7 +97,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               <p className="text-sm font-medium uppercase tracking-widest text-parchment/70">Choose your arrangements</p>
               <h2 className="mt-3 font-display text-4xl text-parchment sm:text-5xl">Three ways to walk {route.name}</h2>
               <p className="mb-10 mt-5 max-w-2xl text-lg leading-relaxed text-parchment/80">Accommodation with breakfast and daily baggage transfers are included in Walk Light and Guided Pilgrimage. Independent pilgrims make their own arrangements.</p>
-              <PilgrimageOptions routeName={route.name} dark />
+              <PilgrimageOptions routeName={route.name} routeSlug={slug} dark />
             </div>
           </section>
           <section className="bg-forest px-6 py-16">

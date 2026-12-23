@@ -60,6 +60,7 @@ export default function RoutesPage() {
                   <p className="text-xs font-medium uppercase tracking-widest text-ochre">
                     {route.country}
                   </p>
+                  <p className="mt-3 text-sm font-medium text-slate-deep">{route.distance} · {route.duration} · {route.difficulty}</p>
                   <p className="mt-2 text-stone text-sm leading-relaxed">
                     {route.shortDescription}
                   </p>

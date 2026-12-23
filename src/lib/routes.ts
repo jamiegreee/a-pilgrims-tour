@@ -330,7 +330,7 @@ export const routes: Record<string, PilgrimRoute> = {
     startPoint: 'Melrose Abbey',
     endPoint: 'Lindisfarne',
     heroColor: '#7A9270',
-    image: 'https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=1440&q=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1676305488385-75c33a1e2ac3?w=1440&q=80&fit=crop',
     shortDescription:
       'From Melrose Abbey to the tidal island of Lindisfarne \u2014 one of Britain\u2019s most sacred and spectacular walks.',
     intro: "St Cuthbert\u2019s Way follows the life of one of northern Britain\u2019s best-loved saints, from Melrose, where he began his religious life, through the Cheviot foothills to the Holy Island of Lindisfarne, where he was prior and later bishop.",
@@ -424,7 +424,7 @@ export const routes: Record<string, PilgrimRoute> = {
     startPoint: 'Winchester',
     endPoint: 'Canterbury',
     heroColor: '#C8B898',
-    image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1440&q=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1746860071054-10c51804b304?w=1440&q=80&fit=crop',
     shortDescription: "From Winchester\u2019s great cathedral to Canterbury, the city of Thomas Becket\u2019s shrine, along the chalk hills of southern England.",
     intro: "The Pilgrims\u2019 Way links two of England\u2019s great cathedral cities, Winchester and Canterbury. It is named for the pilgrims who travelled to the shrine of Thomas Becket, the archbishop murdered in Canterbury Cathedral in 1170.",
     body: "Today\u2019s walk follows St Swithun\u2019s Way from Winchester to Farnham, then the North Downs Way along the chalk ridge, with wide views across the Weald. You pass village greens, old churches, vineyards, orchards and hop gardens before arriving at Canterbury Cathedral. The walking is rarely remote, but the days add up: allow ten long days or a gentler fortnight.",
@@ -523,7 +523,7 @@ export const routes: Record<string, PilgrimRoute> = {
     startPoint: 'Lelant, Cornwall',
     endPoint: "St Michael\u2019s Mount",
     heroColor: '#5A8A96',
-    image: 'https://images.unsplash.com/photo-1558465093-a93b57a5be07?w=1440&q=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1558131715-eb53be23a0e6?w=1440&q=80&fit=crop',
     shortDescription:
       "A short, spectacular crossing of west Cornwall, ending at the island fortress of St Michael\u2019s Mount rising from the sea.",
     intro: "St Michael\u2019s Way crosses the far west of Cornwall from Lelant, near St Ives, to St Michael\u2019s Mount. The waymarked route was created in 1994, along the line thought to have been taken by missionaries and pilgrims from Ireland and Wales who chose to cross on foot rather than sail around Land\u2019s End.",
@@ -796,7 +796,7 @@ export const routes: Record<string, PilgrimRoute> = {
     startPoint: 'Padstow',
     endPoint: 'Fowey',
     heroColor: '#5A8878',
-    image: 'https://images.unsplash.com/photo-1558464919-690deda1ca00?w=1440&q=80&fit=crop',
+    image: 'https://images.unsplash.com/photo-1630270746324-26fc8c3d421b?w=1440&q=80&fit=crop',
     shortDescription:
       'A Cornish crossing from Padstow on the north coast to Fowey on the south \u2014 linking two of Cornwall\u2019s most beautiful harbour towns.',
     intro: "The Saints\u2019 Way crosses Cornwall from the north coast to the south. The waymarked trail opened in 1986, along a line thought to have been used by early traders and by Christian travellers from Ireland and Wales who crossed the peninsula instead of sailing around Land\u2019s End.",

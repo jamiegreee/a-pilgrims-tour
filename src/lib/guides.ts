@@ -108,4 +108,69 @@ export const guides: Record<string, RouteGuide> = {
       { label: 'Transport for Cornwall: buses', href: 'https://www.transportforcornwall.co.uk' },
     ],
   },
+  'st-oswalds-way': {
+    summary: 'How to plan a walk from Heavenfield to Holy Island, including the stages, the transport, the remote first days and the tide at the end.',
+    whenToGo: 'May to September gives the longest days, which helps because several stages are close to 30 km. The heather on the Simonside Hills flowers in August. Pick your dates with the tide tables open, because the last day depends on them.',
+    gettingThere: 'Take a train to Hexham, on the line between Newcastle and Carlisle, then a taxi to Heavenfield. The route’s official website says there is no public transport to Heavenfield itself.',
+    gettingAway: 'Buses link Holy Island with Berwick-upon-Tweed, which is on the East Coast Main Line. They run around the tide and may not run every day, so check the timetable before you book your train.',
+    terrain: 'Inland, expect farmland, forest tracks and open moor, with some climbs and mud after rain. The coast is mostly flat. No part is technical, but the long stages need good fitness. The Simonside Hills are exposed in bad weather.',
+    navigation: 'The route has its own waymarks, with a raven badge. It shares paths with Hadrian’s Wall Path at the start and the Northumberland Coast Path from Warkworth. Carry a map, as low cloud can make the hills hard to navigate.',
+    planAhead: {
+      title: 'Beds inland and the tide at the end',
+      body: 'Places to stay are very scarce between Hadrian’s Wall and Rothbury, so book those nights first or arrange a taxi to a bed off the route. At the end, the sea cuts Holy Island off twice a day. The published safe crossing times are for the road only. If you walk over the sands, cross in daylight on a falling tide, and never when the tide is rising. If you are unsure, take local advice or use the road.',
+    },
+    links: [
+      { label: 'St Oswald’s Way, official site', href: 'https://www.stoswaldsway.com' },
+      { label: 'Holy Island safe crossing times', href: 'https://holyislandcrossingtimes.northumberland.gov.uk' },
+    ],
+  },
+  'the-way-of-st-david': {
+    summary: 'How to plan a walk from Pembroke Dock to St Davids, including the stages, the transport and the two tidal crossings.',
+    whenToGo: 'April to September is best. The coast is busy in the school holidays, so book early for July and August. The coastal bus between Marloes and St Davids runs only in summer.',
+    gettingThere: 'Pembroke Dock has a railway station, at the end of the line through Tenby.',
+    gettingAway: 'The T11 bus runs from St Davids to Haverfordwest, which has a railway station. It may not run on Sundays, so check before you travel.',
+    terrain: 'You walk on cliff paths, beaches and some roads. The climbs are short, but many are steep, with steps in places. Cliff edges are often unfenced and can crumble, so keep to the path and take care in strong wind.',
+    navigation: 'Follow the Pembrokeshire Coast Path, a National Trail marked with an acorn. Leave it at St Non’s for the short walk inland to the cathedral.',
+    planAhead: {
+      title: 'Crossing Sandy Haven and the Gann',
+      body: 'Both crossings on the way to Dale are covered at high tide. The National Park says the Gann can be relied on for three and a half hours each side of low water, but Sandy Haven for only two and a half. You reach Sandy Haven first, so check the tide tables for both before you leave Milford Haven. If you miss the tide, the detour is about four miles at Sandy Haven and three at the Gann, partly on roads with no pavement. Never wade across.',
+    },
+    links: [
+      { label: 'Dale to Neyland tidal crossings, Pembrokeshire Coast National Park', href: 'https://www.pembrokeshirecoast.wales/coast-path/planning-your-walk/dale-to-neyland/' },
+      { label: 'The southern Way of St David, British Pilgrimage Trust', href: 'https://www.britishpilgrimage.org/portfolio/southern-way-of-st-david' },
+      { label: 'Pembrokeshire bus timetables', href: 'https://www.pembrokeshire.gov.uk/bus-routes-and-timetables/bus-routes-list-all-buses' },
+    ],
+  },
+  'the-walsingham-way': {
+    summary: 'How to plan a walk from Norwich to Walsingham, including the stages, the buses and where to find a bed.',
+    whenToGo: 'April to October works well. Paths can be muddy after rain. Walsingham fills up when large pilgrimages visit, so check the shrines’ calendars before you choose your dates.',
+    gettingThere: 'Norwich has direct trains from London Liverpool Street, Cambridge and Peterborough. You can start at the Anglican cathedral or at the Roman Catholic Cathedral of St John the Baptist.',
+    gettingAway: 'Walsingham has no railway station. A local bus runs to Fakenham, where you can change for Norwich or King’s Lynn. Both have trains.',
+    terrain: 'You walk on field paths, woodland tracks, old railway lines and quiet lanes. The ground is flat or gently rolling, with no major hills. It is a good choice for a first pilgrimage of several days.',
+    navigation: 'The route is waymarked. Look for the logo of two linked letter Ws. Take a map or GPX file as well, as you cross many small lanes and paths.',
+    planAhead: {
+      title: 'Finding a bed between villages',
+      body: 'There are few places to stay between Norwich and Walsingham, and most are small inns and B&Bs. Look around Weston Longville, Elsing, Swanton Morley, North Elmham and Great Ryburgh, and book before you fix your stages. You may need a taxi from Ringland to your first bed.',
+    },
+    links: [
+      { label: 'The Walsingham Way, Norwich Cathedral', href: 'https://cathedral.org.uk/explore/walsingham-way' },
+      { label: 'Travel information, Walsingham village', href: 'https://www.walsinghamvillage.org/travel-information/' },
+    ],
+  },
+  'st-james-way': {
+    summary: 'How to plan a walk from Reading to Southampton, including the stages, the trains and how it can count towards a Camino.',
+    whenToGo: 'April to October is best. Riverside paths can be wet in spring, and some field paths become overgrown in summer.',
+    gettingThere: 'Reading has frequent direct trains from London Paddington. The abbey ruins and St James’ Church are a short walk from the station.',
+    gettingAway: 'Southampton Central has direct trains to London Waterloo. It is about 20 minutes on foot from God’s House Tower.',
+    terrain: 'You walk on river and canal paths, woodland tracks, field paths and lanes, with some town streets. The climbs are gentle. The stages into Alresford and Southampton are long, so allow six or seven days if you prefer shorter ones.',
+    navigation: 'The route is marked with a scallop shell. Some markers are low down and easy to miss, so carry the Confraternity of Saint James guide or a GPX file.',
+    planAhead: {
+      title: 'Making it part of a Camino',
+      body: 'Pilgrims can combine a walk in Britain with the 75 km Camino Inglés from A Coruña to qualify for the Compostela, the certificate given in Santiago. You need at least 25 km here and stamps twice a day. Rules can change, so confirm them with the Confraternity of Saint James before you set off.',
+    },
+    links: [
+      { label: 'St James’ Way, Confraternity of Saint James', href: 'https://www.csj.org.uk/st-james-way' },
+      { label: 'Starting a Camino in Britain, British Pilgrimage Trust', href: 'https://www.britishpilgrimage.org/resources/camino-ingles-start-your-camino-in-britain' },
+    ],
+  },
 };

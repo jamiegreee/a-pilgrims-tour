@@ -16,6 +16,10 @@ export const routePricing: Record<string, RoutePricing> = {
   'the-saints-way': { nights: 4, independent: 19, 'walk-light': 595, guided: 875 },
   'st-hildas-way': { nights: 5, independent: 29, 'walk-light': 725, guided: 1050 },
   'st-cuthberts-way': { nights: 6, independent: 29, 'walk-light': 865, guided: 1250 },
+  'the-walsingham-way': { nights: 5, independent: 29, 'walk-light': 725, guided: 1050 },
+  'st-james-way': { nights: 6, independent: 29, 'walk-light': 865, guided: 1250 },
+  'the-way-of-st-david': { nights: 7, independent: 29, 'walk-light': 995, guided: 1425 },
+  'st-oswalds-way': { nights: 8, independent: 29, 'walk-light': 1150, guided: 1650 },
   'the-pilgrims-way': { nights: 10, independent: 39, 'walk-light': 1450, guided: 2050 },
   'north-wales-pilgrims-way': { nights: 12, independent: 39, 'walk-light': 1595, guided: 2350 },
 };

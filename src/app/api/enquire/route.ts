@@ -1,5 +1,8 @@
 import { getResend } from '@/lib/resend'
 import { getPilgrimageOption } from '@/lib/pilgrimage-options'
+import { enquiryLimits, enquiryRoutes } from '@/lib/enquiry'
+import { isRateLimited } from '@/lib/rate-limit'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 const BUSINESS_EMAIL = process.env.BUSINESS_EMAIL ?? 'green.jcb@gmail.com'
 
@@ -32,11 +35,14 @@ function validateBody(
   if (!name || typeof name !== 'string' || name.trim().length === 0) {
     return { error: 'name is required' }
   }
-  if (!email || typeof email !== 'string' || !email.includes('@')) {
+  if (!email || typeof email !== 'string' || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email.trim())) {
     return { error: 'A valid email is required' }
   }
   if (!route || typeof route !== 'string' || route.trim().length === 0) {
     return { error: 'route is required' }
+  }
+  if (!enquiryRoutes.includes(route.trim())) {
+    return { error: 'Choose a route from the list' }
   }
 
   if (tourType !== undefined && (
@@ -57,7 +63,13 @@ function validateBody(
     return { error: 'groupSize must be text or a number' }
   }
 
-  return { data: { ...fields, name: name.trim(), email: email.trim(), route: route.trim(),
+  for (const [field, limit] of Object.entries(enquiryLimits)) {
+    if (String(fields[field] ?? '').length > limit) {
+      return { error: `${field} must be ${limit} characters or fewer` }
+    }
+  }
+
+  return { data: { ...fields, name: name.trim().replace(/\s+/g, ' '), email: email.trim(), route: route.trim(),
     tourType: typeof tourType === 'string' ? getPilgrimageOption(tourType)?.id ?? '' : '',
   } as EnquiryBody }
 }
@@ -81,6 +93,22 @@ export async function POST(request: Request) {
     )
   }
 
+  // People never see this field, so only automated submissions fill it in.
+  if ((body as Record<string, unknown>).leaveBlank) {
+    return Response.json(
+      { success: false, error: `We could not send your enquiry. Please email ${CONTACT_EMAIL}.` },
+      { status: 400 }
+    )
+  }
+
+  const visitor = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
+  if (isRateLimited(visitor)) {
+    return Response.json(
+      { success: false, error: `You have sent several enquiries already. Please try again later or email ${CONTACT_EMAIL}.` },
+      { status: 429 }
+    )
+  }
+
   const { name, email, phone, route, tourType, dates, groupSize, pace, message } =
     result.data
   const option = getPilgrimageOption(tourType)
@@ -92,6 +120,7 @@ export async function POST(request: Request) {
     const notification = await resend.emails.send({
       from: FROM_EMAIL,
       to: BUSINESS_EMAIL,
+      replyTo: email,
       subject: `New Enquiry: ${route} — ${name}`,
       html: `
         <h2>New Pilgrimage Enquiry</h2>
@@ -116,9 +145,11 @@ export async function POST(request: Request) {
       const confirmation = await resend.emails.send({
         from: FROM_EMAIL,
         to: email,
+        replyTo: CONTACT_EMAIL,
         subject: 'Thanks for your enquiry — A Pilgrim\'s Tour',
+        // Contains only our own wording, never text the visitor typed.
         html: `
-          <h2>Thank you, ${escapeHtml(name)}</h2>
+          <h2>Thank you for your enquiry</h2>
           <p>We've received your enquiry about <strong>${escapeHtml(route)}</strong> and will be in touch to discuss your journey.</p>
           <p><strong>Pilgrimage option:</strong> ${escapeHtml(optionName)}</p>
           ${option ? `<p>${escapeHtml(option.description)}</p><p>${escapeHtml(option.support)}</p>` : ''}

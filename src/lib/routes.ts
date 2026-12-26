@@ -31,13 +31,13 @@ export interface PilgrimRoute {
   intro: string;
   body: string;
   stages: RouteStage[];
-  inclusions: RouteInclusions;
+  inclusions?: RouteInclusions;
   selfGuidedDesc?: string;
   selfGuidedInclusions?: string[];
   groupDesc?: string;
   groupInclusions?: string[];
   groupMaxWalkers?: number;
-  cta: RouteCTA;
+  cta?: RouteCTA;
 }
 
 export const routes: Record<string, PilgrimRoute> = {
@@ -867,6 +867,216 @@ export const routes: Record<string, PilgrimRoute> = {
       button: "Enquire about the Saints\u2019 Way",
     },
   },
+
+  'st-oswalds-way': {
+    name: 'St Oswald’s Way',
+    country: 'Northumberland, England',
+    distance: 'About 156 km',
+    duration: '7–8 days',
+    difficulty: 'Moderate',
+    bestMonths: 'May – September',
+    startPoint: 'Heavenfield, near Hexham',
+    endPoint: 'Lindisfarne',
+    heroColor: '#8A8468',
+    image: 'https://images.unsplash.com/photo-1785911012948-076baae78e4a?w=1440&q=80&fit=crop',
+    shortDescription:
+      'From a battlefield beside Hadrian’s Wall, over the Simonside Hills and up the Northumberland coast to Holy Island.',
+    intro:
+      'St Oswald was king of Northumbria in the seventh century. He is said to have raised a wooden cross at Heavenfield before the battle that won him his kingdom in 634, and he later invited St Aidan to found a monastery on Lindisfarne. This route links the places tied to his story.',
+    body:
+      'The first half is quiet and inland: Hadrian’s Wall, rolling farmland, the Simonside Hills and the valley of the River Coquet. The second half follows the coast past castles and long beaches, by Warkworth, Craster and Bamburgh, once Oswald’s royal seat. The route is often described from north to south. We walk it towards Holy Island, so the journey ends at the monastery he helped to found.',
+    stages: [
+      {
+        label: 'Stage 1',
+        name: 'Heavenfield to Kirkwhelpington',
+        desc: 'Start at St Oswald’s Church, by the site of the battle. Follow Hadrian’s Wall Path east, then turn north by Great Whittington, Hallington and Great Bavington through remote farmland.',
+        km: '~28.5 km',
+      },
+      {
+        label: 'Stage 2',
+        name: 'Kirkwhelpington to Rothbury',
+        desc: 'Cross Harwood Forest and the Simonside Hills in Northumberland National Park, near the rock art and Iron Age hillfort at Lordenshaws, then go down to Rothbury.',
+        km: '~24 km',
+      },
+      {
+        label: 'Stage 3',
+        name: 'Rothbury to Warkworth',
+        desc: 'Follow the River Coquet towards the sea, by Brinkburn Priory and Felton, to Warkworth and its castle.',
+        km: '~29 km',
+      },
+      {
+        label: 'Stage 4',
+        name: 'Warkworth to Craster',
+        desc: 'Join the coast and walk north by Alnmouth, Boulmer and Howick to the fishing village of Craster, known for its smoked kippers.',
+        km: '~21.5 km',
+      },
+      {
+        label: 'Stage 5',
+        name: 'Craster to Bamburgh',
+        desc: 'Pass the ruins of Dunstanburgh Castle and continue by Beadnell and Seahouses to Bamburgh, where the castle stands above the beach.',
+        km: '~22 km',
+      },
+      {
+        label: 'Stage 6',
+        name: 'Bamburgh to Lindisfarne',
+        desc: 'Turn inland by Belford, cross the higher ground at Buckton Moor and come down to the shore for the tidal crossing to Holy Island. Many walkers will want to split this long stage and fit the last part to the tide.',
+        km: '~31 km',
+      },
+    ],
+  },
+
+  'the-way-of-st-david': {
+    name: 'The Way of St David',
+    country: 'Pembrokeshire, Wales',
+    distance: 'About 97 km',
+    duration: '5–6 days',
+    difficulty: 'Moderate',
+    bestMonths: 'April – September',
+    startPoint: 'Pembroke Dock',
+    endPoint: 'St Davids Cathedral',
+    heroColor: '#6E8A92',
+    image: 'https://images.unsplash.com/photo-1683296211977-334b71cd25bc?w=1440&q=80&fit=crop',
+    shortDescription:
+      'Along the cliffs and beaches of the Pembrokeshire coast to the cathedral of the patron saint of Wales.',
+    intro:
+      'St Davids has drawn pilgrims for centuries. By tradition, Pope Callixtus II declared in 1123 that two pilgrimages here were equal to one to Rome. This southern route follows the Pembrokeshire Coast Path from Pembroke Dock to the cathedral.',
+    body:
+      'You begin beside the wide waterway of Milford Haven, then round the headlands at St Ann’s Head and Marloes and follow St Brides Bay north. The last morning passes St Non’s, a ruined chapel and holy well at the place where tradition says David was born. The path climbs and drops often, so the days feel longer than the distance suggests.',
+    stages: [
+      {
+        label: 'Stage 1',
+        name: 'Pembroke Dock to Milford Haven',
+        desc: 'Cross the Cleddau Bridge to Neyland and follow the waterway west to Milford Haven. This is the most built-up part of the walk.',
+        km: '~18 km',
+      },
+      {
+        label: 'Stage 2',
+        name: 'Milford Haven to Dale',
+        desc: 'Leave the town behind and walk by Sandy Haven and the Gann estuary to the village of Dale. Both crossings are tidal, so plan the day around low water.',
+        km: '~15 km',
+      },
+      {
+        label: 'Stage 3',
+        name: 'Dale to Marloes',
+        desc: 'Round St Ann’s Head and walk above Marloes Sands to Martin’s Haven, where boats leave for Skomer. Continue to Musselwick Sands and turn inland to Marloes village.',
+        km: '~20 km',
+      },
+      {
+        label: 'Stage 4',
+        name: 'Marloes to Broad Haven',
+        desc: 'Walk by the cove at St Brides and along high cliffs to Little Haven, then on to the beach at Broad Haven.',
+        km: '~15 km',
+      },
+      {
+        label: 'Stage 5',
+        name: 'Broad Haven to Solva',
+        desc: 'Pass Druidston and Nolton Haven to the long beach at Newgale. Steep climbs follow before you reach the harbour at Solva.',
+        km: '~18 km',
+      },
+      {
+        label: 'Stage 6',
+        name: 'Solva to St Davids',
+        desc: 'Follow the cliffs by Caerfai to the chapel and well at St Non’s, then walk inland to the cathedral in its hollow below the city.',
+        km: '~10 km',
+      },
+    ],
+  },
+
+  'the-walsingham-way': {
+    name: 'The Walsingham Way',
+    country: 'Norfolk, England',
+    distance: 'About 60 km',
+    duration: '3–4 days',
+    difficulty: 'Easy',
+    bestMonths: 'April – October',
+    startPoint: 'Norwich',
+    endPoint: 'Little Walsingham',
+    heroColor: '#A89F78',
+    image: 'https://images.unsplash.com/photo-1772969737694-871675200a59?w=1440&q=80&fit=crop',
+    shortDescription:
+      'A gentle walk through the Norfolk countryside, from the two cathedrals of Norwich to the shrines at Walsingham.',
+    intro:
+      'By tradition, the shrine at Walsingham began in 1061 and became one of the great pilgrim destinations of medieval England. Henry VIII walked among its pilgrims, then had it destroyed. Pilgrims returned in modern times, and today there are both Anglican and Roman Catholic shrines.',
+    body:
+      'The Walsingham Way is a modern waymarked route, inspired by the older roads that brought pilgrims across Norfolk. It starts at either of Norwich’s cathedrals and follows river valleys, field paths, old railway lines and quiet lanes between villages with medieval churches. There are no big hills. Three days is comfortable for regular walkers, and four leaves more time for the churches.',
+    stages: [
+      {
+        label: 'Stage 1',
+        name: 'Norwich to Ringland',
+        desc: 'Leave the city on Marriott’s Way, a path along an old railway line, and cross into the Wensum valley. St Peter’s Church at Ringland has a fine 15th-century roof.',
+        km: '~16 km',
+      },
+      {
+        label: 'Stage 2',
+        name: 'Ringland to Swanton Morley',
+        desc: 'Follow lanes and field paths through the Wensum valley to Elsing, where the church holds a notable 14th-century brass, and on to Swanton Morley.',
+        km: '~15 km',
+      },
+      {
+        label: 'Stage 3',
+        name: 'Swanton Morley to Great Ryburgh',
+        desc: 'Walk north by North Elmham, with its ruined medieval chapel on the site of a Saxon cathedral, to Great Ryburgh and its round-towered church.',
+        km: '~16 km',
+      },
+      {
+        label: 'Stage 4',
+        name: 'Great Ryburgh to Walsingham',
+        desc: 'Continue by the Snorings and the valley of the River Stiffkey to Little Walsingham, with its shrine and the ruins of the medieval priory. The Slipper Chapel, now the Catholic shrine, stands about a mile outside the village.',
+        km: '~15 km',
+      },
+    ],
+  },
+
+  'st-james-way': {
+    name: 'St James’ Way',
+    country: 'Berkshire & Hampshire, England',
+    distance: 'About 110 km',
+    duration: '5–7 days',
+    difficulty: 'Easy–Moderate',
+    bestMonths: 'April – October',
+    startPoint: 'Reading',
+    endPoint: 'Southampton',
+    heroColor: '#8C9A7C',
+    image: 'https://images.unsplash.com/photo-1598629518134-96c619441392?w=1440&q=80&fit=crop',
+    shortDescription:
+      'The English Camino, from Reading’s ruined abbey through Winchester to the port where pilgrims sailed for Spain.',
+    intro:
+      'Medieval Reading Abbey held a relic believed to be the hand of St James, and pilgrims came to honour it. Others travelled on to Southampton to sail for Spain and walk to his shrine at Santiago de Compostela. Today’s route joins the two places and is waymarked with the scallop shell of St James.',
+    body:
+      'This is lowland walking, along the River Kennet, past the Roman walls of Silchester, over quiet downland and beside the clear chalk streams around Alresford and Winchester. At the Hospital of St Cross, just outside Winchester, travellers can still ask for the Wayfarer’s Dole of bread and beer. Some stretches near Basingstoke, Eastleigh and Southampton are built up.',
+    stages: [
+      {
+        label: 'Stage 1',
+        name: 'Reading to Mortimer',
+        desc: 'Start by the abbey ruins and St James’ Church in Reading. Follow the River Kennet west, then turn south by the church at Sulhamstead Abbots.',
+        km: '~19 km',
+      },
+      {
+        label: 'Stage 2',
+        name: 'Mortimer to Basingstoke',
+        desc: 'Walk through woods to the Roman town walls at Silchester, then by Pamber End to the western edge of Basingstoke.',
+        km: '~25 km',
+      },
+      {
+        label: 'Stage 3',
+        name: 'Basingstoke to Alresford',
+        desc: 'Go under the M3 to Dummer and over open downland by Preston Candover and the Ox Drove. Villages are few until you reach the watercress town of New Alresford.',
+        km: '~25 km',
+      },
+      {
+        label: 'Stage 4',
+        name: 'Alresford to Winchester',
+        desc: 'Follow the Itchen valley by Itchen Stoke and Itchen Abbas to Winchester and its cathedral.',
+        km: '~16 km',
+      },
+      {
+        label: 'Stage 5',
+        name: 'Winchester to Southampton',
+        desc: 'Pass the Hospital of St Cross and follow the River Itchen by Eastleigh into Southampton. Finish at God’s House Tower, by the medieval town walls.',
+        km: '~25 km',
+      },
+    ],
+  },
 };
 
 export const routeSlugs = Object.keys(routes);
@@ -879,4 +1089,8 @@ export const ukRouteSlugs = [
   'north-wales-pilgrims-way',
   'st-hildas-way',
   'the-saints-way',
+  'st-oswalds-way',
+  'the-way-of-st-david',
+  'the-walsingham-way',
+  'st-james-way',
 ];

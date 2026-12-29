@@ -4,9 +4,7 @@ import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { pilgrimageOptions, getPilgrimageOption } from '@/lib/pilgrimage-options';
-import { routes, ukRouteSlugs } from '@/lib/routes';
-
-const routeOptions = [...ukRouteSlugs.map((slug) => routes[slug].name), 'Not sure yet'];
+import { enquiryLimits, enquiryRoutes } from '@/lib/enquiry';
 
 const groupSizes = ['1', '2', '3\u20134', '5+'];
 const paceOptions = ['Relaxed', 'Moderate', 'Challenging'];
@@ -26,6 +24,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
     groupSize: '1',
     pace: 'Moderate',
     message: '',
+    leaveBlank: '',
   }));
   const selectedOption = getPilgrimageOption(form.tourType);
 
@@ -46,7 +45,8 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
       });
 
       if (!res.ok) {
-        throw new Error('Something went wrong. Please try again.');
+        const reply = await res.json().catch(() => null);
+        throw new Error(reply?.error ?? 'Something went wrong. Please try again.');
       }
 
       setSubmitted(true);
@@ -109,6 +109,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
             </label>
             <input
               id="name"
+              maxLength={enquiryLimits.name}
               type="text"
               required
               value={form.name}
@@ -128,6 +129,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
             </label>
             <input
               id="email"
+              maxLength={enquiryLimits.email}
               type="email"
               required
               value={form.email}
@@ -148,6 +150,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
             </label>
             <input
               id="phone"
+              maxLength={enquiryLimits.phone}
               type="tel"
               value={form.phone}
               onChange={(e) => updateField('phone', e.target.value)}
@@ -175,7 +178,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
                 <option value="" disabled>
                   Select a route
                 </option>
-                {routeOptions.map((r) => (
+                {enquiryRoutes.map((r) => (
                   <option key={r} value={r}>
                     {r}
                   </option>
@@ -232,6 +235,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
             </label>
             <input
               id="dates"
+              maxLength={enquiryLimits.dates}
               type="text"
               value={form.dates}
               onChange={(e) => updateField('dates', e.target.value)}
@@ -295,11 +299,25 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
             </label>
             <textarea
               id="message"
+              maxLength={enquiryLimits.message}
               rows={5}
               value={form.message}
               onChange={(e) => updateField('message', e.target.value)}
               className="w-full rounded-md border border-stone/20 bg-white px-4 py-3 text-slate-deep placeholder:text-stone/50 focus:border-forest focus:ring-1 focus:ring-forest outline-none resize-y"
               placeholder="Tell us anything else — fitness level, special requirements, what you hope to get from the experience..."
+            />
+          </div>
+
+          {/* Hidden from people. Automated submissions tend to fill it in, and the server rejects them. */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="leaveBlank">Leave this blank</label>
+            <input
+              id="leaveBlank"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.leaveBlank}
+              onChange={(e) => updateField('leaveBlank', e.target.value)}
             />
           </div>
 
@@ -327,7 +345,7 @@ function EnquireForm({ initialRoute, initialType }: { initialRoute: string; init
 function EnquireWithParams() {
   const searchParams = useSearchParams();
   const routeParam = searchParams.get('route') ?? '';
-  const initialRoute = routeOptions.includes(routeParam) ? routeParam : '';
+  const initialRoute = enquiryRoutes.includes(routeParam) ? routeParam : '';
   const initialType = getPilgrimageOption(searchParams.get('type'))?.id ?? '';
 
   return (
